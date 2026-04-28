@@ -1,81 +1,61 @@
-# COMP 3004 Group 57 - HintonMarket Deliverable 2
+# HintonMarket System
 
-# Team Members
-- Happiness Edet - 101241353
-- Malikah Bain - 101240163
-- Aneil Bahall - 101273715
+## Description
+HintonMarket is a C++ application built with Qt and SQLite for managing vendor bookings, cancellations, and waitlists for a local market system.
 
-# Deliverable 2 Summary
-This project extends our Deliverable 1 HintonMarket prototype with:
-- SQLite persistence
-- vendor functionality backed by SQLite and in-memory objects
-- market operator functionality for managing vendor bookings and waitlists
+The system supports both vendor and market operator functionality, with persistent data storage and object-oriented design.
 
-All application data is stored in both SQLite and in-memory objects. When the application starts, data is loaded from hintonMarket.sqlite3 into objects in memory.
+---
 
-- Default Usernames
-# Food Vendors
-- food_vendor_1
-- food_vendor_2
-- food_vendor_3
-- food_vendor_4
+## Tech Stack
+- C++
+- Qt (GUI)
+- SQLite
 
-# Artisan Vendors
-- artisan_vendor_1
-- artisan_vendor_2
-- artisan_vendor_3
-- artisan_vendor_4
+---
 
-# Other Users
-- market_operator
-- system_admin
+## Features
 
-- What Is Implemented
-# Vendor Features
-- log in as a vendor
-- browse all 4 market dates
-- see remaining food/artisan stall availability
-- see current vendor status for each date
-- book a stall
-- cancel a booking
-- join a waitlist when the selected date is full for that vendor category
-- cancel a waitlist entry
-- see notifications in the vendor dashboard
+### Vendor Functionality
+- Log in as a vendor
+- Browse available market dates
+- View remaining stall availability (Food / Artisan)
+- Book and cancel market stalls
+- Join and leave waitlists
+- Receive notifications within the dashboard
 
-# Market Operator Features
-After logging in as market_operator the operator can:
-- book a stall for a selected vendor on a selected market date
-- cancel an active booking on behalf of a selected vendor
-- remove a selected vendor from the waitlist for a selected market date
+### Market Operator Functionality
+- Book stalls on behalf of vendors
+- Cancel vendor bookings
+- Remove vendors from waitlists
+- Manage bookings across multiple market dates
 
-These changes are persisted to the database and are reflected when the vendor logs back in.
+---
 
-# Database Notes
-- Database file included: hintonMarket.sqlite3
-- The database is pre-populated with:
+## System Design
+- Object-oriented architecture with separation of concerns
+- SQLite database integrated with in-memory objects
+- Object-relational mapping for data consistency
+- FIFO-based waitlist system for fair vendor allocation
+
+---
+
+## Database
+- Pre-populated SQLite database (`hintonMarket.sqlite3`)
+- Includes:
   - 4 market weeks
-  - 10 users total
-  - empty bookings/waitlists/notifications tables ready for testing
-- The .pro file includes QT += sql
-- The .pro file also includes an automatic copy rule that copies hintonMarket.sqlite3 into the build directory on first build
+  - Vendor and operator accounts
+  - Booking and waitlist structures
 
-# Build and Run Instructions
-1. Extract the zip file.
-2. Open Qt Creator.
-3. Open hintonmarket.pro.
-4. Let Qt Creator configure the project using the default desktop kit available on the VM.
-5. Build the project.
-6. Run the project.
+---
 
+## How to Run
+1. Open the project in Qt Creator
+2. Load `hintonmarket.pro`
+3. Build the project
+4. Run the application
 
-# Main Files
-- hintonmarket.pro
-- hintonMarket.sqlite3
-- src/control/DatabaseManager.*
-- src/control/SystemController.h
-- src/control/LoginController.h
-- src/boundary/StartupWindow.*`
-- src/boundary/VendorDashboardWindow.*
-- src/boundary/BrowseDatesWindow.*
-- src/boundary/OperatorDashboardWindow.*
-- src/boundary/UserTypeWindow.*
+---
+
+## Notes
+Developed as part of a team-based software engineering project, focusing on system design, database integration, and feature implementation.
