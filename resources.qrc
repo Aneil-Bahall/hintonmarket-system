@@ -1,0 +1,7 @@
+<RCC>
+    <qresource prefix="/">
+        <file>hintonmarketlogo.png</file>
+        <file>hintonmarkethome.png</file>
+        <file>farmers-market.png</file>
+    </qresource>
+</RCC>
